@@ -1,0 +1,92 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-bitbucket"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Bitbucket Cloud issues subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-bitbucket"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "bitbucket.issue/list",
+  "bitbucket.issue/get",
+  "bitbucket.issue/schema",
+  "bitbucket.issue/create",
+  "bitbucket.issue/update",
+  "bitbucket.issue/status",
+  "health/check",
+]
+subject_kinds = ["bitbucket.issue"]
+
+[[env]]
+key = "BITBUCKET_WORKSPACE"
+description = "Bitbucket workspace id or slug."
+required = true
+
+[[env]]
+key = "BITBUCKET_REPO_SLUG"
+description = "Bitbucket repository slug. BITBUCKET_REPOSITORY is accepted as an alias."
+required = true
+
+[[env]]
+key = "BITBUCKET_ACCESS_TOKEN"
+description = "Bitbucket OAuth/app access token. BITBUCKET_TOKEN is accepted as an alias. Basic auth with BITBUCKET_USERNAME plus BITBUCKET_APP_PASSWORD is also supported."
+required = false
+sensitive = true
+
+[[env]]
+key = "BITBUCKET_USERNAME"
+description = "Bitbucket username for Basic auth when no access token is provided."
+required = false
+
+[[env]]
+key = "BITBUCKET_APP_PASSWORD"
+description = "Bitbucket app password for Basic auth when no access token is provided."
+required = false
+sensitive = true
+
+[[env]]
+key = "BITBUCKET_BASE_URL"
+description = "Bitbucket API base URL. Defaults to 'https://api.bitbucket.org/2.0'."
+required = false
+
+[[env]]
+key = "BITBUCKET_QUERY"
+description = "Optional Bitbucket issue q filter applied to list calls."
+required = false
+
+[[env]]
+key = "BITBUCKET_READY_STATE"
+description = "Native issue state for Animus ready. Defaults to 'open'."
+required = false
+
+[[env]]
+key = "BITBUCKET_IN_PROGRESS_STATE"
+description = "Native issue state for Animus in-progress. Defaults to 'open'."
+required = false
+
+[[env]]
+key = "BITBUCKET_BLOCKED_STATE"
+description = "Native issue state for Animus blocked. Defaults to 'on hold'."
+required = false
+
+[[env]]
+key = "BITBUCKET_DONE_STATE"
+description = "Native issue state for Animus done. Defaults to 'resolved'."
+required = false
+
+[[env]]
+key = "BITBUCKET_CANCELLED_STATE"
+description = "Native issue state for Animus cancelled. Defaults to 'invalid'."
+required = false
